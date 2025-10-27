@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admission Registration Validation</title>
+<script>
+function validateForm() {
+    let name = document.getElementById("name").value.trim();
+    let dob = document.getElementById("dob").value;
+    let email = document.getElementById("email").value.trim();
+    let mobile = document.getElementById("mobile").value.trim();
+    let courses = document.querySelectorAll('input[name="course"]:checked');
+
+    let namePattern = /^[A-Za-z ]+$/;
+    if (!namePattern.test(name) || name.length < 6) {
+        alert("CO1: Name must contain only alphabets and be at least 6 characters long.");
+        return false;
+    }
+
+    if (!dob) {
+        alert("CO2: Please enter your date of birth.");
+        return false;
+    }
+    let dobDate = new Date(dob);
+    let today = new Date();
+    let age = today.getFullYear() - dobDate.getFullYear();
+    let monthDiff = today.getMonth() - dobDate.getMonth();
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dobDate.getDate())) {
+        age--;
+    }
+    if (age < 17) {
+        alert("CO2: Age must be greater than 17 years.");
+        return false;
+    }
+
+    let emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!emailPattern.test(email)) {
+        alert("CO3: Enter a valid email (e.g. name@domain.com).");
+        return false;
+    }
+
+    let mobilePattern = /^[0-9]{10}$/;
+    if (!mobilePattern.test(mobile)) {
+        alert("CO4: Mobile number must contain exactly 10 digits.");
+        return false;
+    }
+
+    if (courses.length === 0) {
+        alert("PO1–PSO2: Please select at least one course.");
+        return false;
+    }
+
+    alert("Form submitted successfully!");
+    return true;
+}
+</script>
+</head>
+
+<body style="font-family: Arial; margin: 40px;">
+<h2>Admission Registration Form</h2>
+<form onsubmit="return validateForm()">
+    <label>Student Name:</label><br>
+    <input type="text" id="name" placeholder="Enter full name"><br><br>
+
+    <label>Date of Birth:</label><br>
+    <input type="date" id="dob"><br><br>
+
+    <label>Email ID:</label><br>
+    <input type="text" id="email" placeholder="name@domain.com"><br><br>
+
+    <label>Mobile Number:</label><br>
+    <input type="text" id="mobile" placeholder="10-digit number"><br><br>
+
+    <label>Select Course(s):</label><br>
+    <input type="checkbox" name="course" value="BCA"> BCA<br>
+    <input type="checkbox" name="course" value="BBA"> BBA<br>
+    <input type="checkbox" name="course" value="B.Sc"> B.Sc<br>
+    <input type="checkbox" name="course" value="B.Com"> B.Com<br><br>
+
+    <input type="submit" value="Submit">
+</form>
+</body>
+</html>
